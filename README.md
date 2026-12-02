@@ -2,6 +2,8 @@
 
 I build robot prototypes that connect camera input, motion planning, and low-level motor control. My final-year project brought those pieces together on a physical two-arm robot.
 
+**[Browse my engineering portfolio](https://mujtabamaqsood96.github.io/portfolio/)** for the Nexus-XLe case study, FPGA lab designs, and other robotics and embedded projects.
+
 ## Featured project · Nexus-XLe
 
 What should two robot arms do if they need to pause or change course while passing an object? Nexus-XLe reads printed **PAUSE** and **AVOID** signs and changes the next motor command while preserving the order of the grip exchange. In a separate experiment, the arms learned to move a book together from demonstrations recorded on the physical rig.
