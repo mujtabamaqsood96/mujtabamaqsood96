@@ -1,13 +1,28 @@
-# Robotics, embedded systems and applied AI
+# Robotics and embedded systems
 
-I build robot prototypes and test how they see, move and respond when a task is already under way.
+I build robot prototypes that connect camera input, motion planning, and low-level motor control. My final-year project brought those pieces together on a physical two-arm robot.
 
 ## Featured project · Nexus-XLe
 
-Two robot arms pass a ball. If the camera sees a **PAUSE** or **AVOID** sign, an FPGA holds the arms or selects a different route while preserving the grip sequence. A separate experiment uses a learned policy to move a book.
+What should two robot arms do if they need to pause or change course while passing an object? Nexus-XLe reads printed **PAUSE** and **AVOID** signs and changes the next motor command while preserving the order of the grip exchange. In a separate experiment, the arms learned to move a book together from demonstrations recorded on the physical rig.
 
-[Project overview](https://github.com/mujtabamaqsood96/Nexus-XLe-Public) · [Demo gallery](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/demos.md) · [Try it with Python](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/quick-start.md)
+**[Watch the demos](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/demos.md)** · [Read the project overview](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/project.md) · [Try the offline examples](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/quick-start.md) · [Download the research snapshot](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/releases/tag/v0.1.0)
 
-<a href="https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/demos.md"><img src="https://raw.githubusercontent.com/mujtabamaqsood96/Nexus-XLe-Public/main/docs/media/ball-handover.png" alt="Two physical robot arms transfer a green ball beside a MuJoCo replay of their measured motion" width="520"></a>
+<a href="https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/learning-and-vision.md#physical-book-move"><img src="https://raw.githubusercontent.com/mujtabamaqsood96/Nexus-XLe-Public/932c76330dd96f3a37aba354dca90227bcaae47b/docs/media/physical-book-carry.png" alt="Two physical robot arms gripping a book from opposite sides at the start of the carry" width="600"></a>
 
-The repository includes the FPGA source, offline marker and joint-mapping examples, and raw timing traces you can check without robot hardware. [Reproduce the timing results](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/reproduce-results.md)
+*The physical arms hold a book at the start of a learned carry.*
+
+### What I worked on
+
+| Area | Contribution |
+| --- | --- |
+| FPGA and embedded control | Implemented the printed-sign decoder and motor-command arbitration in Verilog. The FPGA also maps one arm’s joint targets to the other for copy and mirror motion. [Architecture](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/architecture.md) · [Verilog and testbenches](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/tree/main/fpga) |
+| Robot learning and simulation | Recorded demonstrations in MuJoCo, fine-tuned SmolVLA for taught motion, and compared three ways to train the follower arm. [Learning experiments](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/learning-and-vision.md#learning-and-tracking-in-mujoco) |
+| Computer vision | Compared object detectors trained on simulated images and measured how lighting and colour variation affected book localisation on real photos. [Vision experiment](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/learning-and-vision.md#book-detection-and-pickup) |
+
+### Results you can check
+
+- **0.403 ms median** from stored-frame completion to the first changed hold command across nine FPGA bench replays. The bench used simulated servo replies and measured command timing. [Results and trace verifier](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/reproduce-results.md)
+- **24 of 24 follower checks passed** in the MuJoCo flow-matching evaluation. The compared methods had different training histories. [Comparison and test setup](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/blob/main/docs/learning-and-vision.md#learning-and-tracking-in-mujoco)
+
+The Python examples and timing checks run without robot hardware. [Windows and Linux check run](https://github.com/mujtabamaqsood96/Nexus-XLe-Public/actions/runs/46658341786)
